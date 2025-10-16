@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlenBrewing - Pemesanan Biji Kopi Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .coffee-bean {
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            background: #8B4513;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .coffee-bean:before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 8px;
+            background: #654321;
+        }
+        
+        .falling-coffee {
+            position: absolute;
+            animation: fall 4s linear infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .section-active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .coffee-frame {
+            border: 3px solid #8B4513;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #f4f4f4, #e0e0e0);
+            box-shadow: 0 8px 16px rgba(139, 69, 19, 0.3);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coffee-frame::before {
+            content: '';
+            font-size: 3rem;
+            color: #8B4513;
+            opacity: 0.5;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #D2691E;
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #A0522D, #CD853F);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(139, 69, 19, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-100 min-h-screen relative overflow-x-hidden">
+    <!-- Background Animations -->
+    <div id="background-animations"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-amber-900 to-orange-800 shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-5">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-amber-100">☕ GlenBrewing</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" onclick="showSection('home')" class="nav-link text-amber-100 hover:text-orange-300 font-medium">Beranda</a>
+                    <a href="#" onclick="showSection('menu')" class="nav-link text-amber-100 hover:text-orange-300 font-medium">Menu</a>
+                    <a href="#" onclick="showSection('order')" class="nav-link text-amber-100 hover:text-orange-300 font-medium">Pemesanan</a>
+                    <a href="#" onclick="showSection('contact')" class="nav-link text-amber-100 hover:text-orange-300 font-medium">Kontak</a>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-amber-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2">
+                <a href="#" onclick="showSection('home')" class="block text-amber-100 hover:text-orange-300 py-2">Beranda</a>
+                <a href="#" onclick="showSection('menu')" class="block text-amber-100 hover:text-orange-300 py-2">Menu</a>
+                <a href="#" onclick="showSection('order')" class="block text-amber-100 hover:text-orange-300 py-2">Pemesanan</a>
+                <a href="#" onclick="showSection('contact')" class="block text-amber-100 hover:text-orange-300 py-2">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section-active pt-20">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-amber-900 via-orange-800 to-amber-900 text-white py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-pulse">GlenBrewing</h1>
+                <p class="text-xl md:text-2xl mb-8 text-amber-200">Biji Kopi Premium Langsung dari Petani Indonesia</p>
+                <button onclick="showSection('menu')" class="btn-primary text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg">
+                    Jelajahi Menu Kami
+                </button>
+            </div>
+        </div>
+        
+        <!-- About Section -->
+        <div class="py-16 bg-amber-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-amber-900 mb-4">Tentang Kami</h2>
+                    <p class="text-lg text-amber-800 max-w-3xl mx-auto">
+                        Kami menghadirkan biji kopi premium terbaik dari berbagai daerah di Indonesia. 
+                        Setiap biji kopi dipilih dengan teliti untuk memberikan cita rasa yang tak terlupakan.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4">🌱</div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Organik</h3>
+                        <p class="text-amber-700">Ditanam secara organik tanpa pestisida berbahaya</p>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Fresh Roasted</h3>
+                        <p class="text-amber-700">Disangrai segar sesuai pesanan untuk kualitas terbaik</p>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4">🚚</div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Pengiriman Cepat</h3>
+                        <p class="text-amber-700">Dikirim langsung ke rumah Anda dalam 1-3 hari</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="py-16 bg-gradient-to-r from-amber-800 to-orange-800 text-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">Dipercaya Ribuan Pelanggan</h2>
+                    <p class="text-xl text-amber-200">Angka yang membuktikan kualitas kami</p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div class="p-6">
+                        <div class="text-5xl font-bold mb-2" id="customers-count">0</div>
+                        <p class="text-amber-200">Pelanggan Puas</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-5xl font-bold mb-2" id="orders-count">0</div>
+                        <p class="text-amber-200">Pesanan Selesai</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-5xl font-bold mb-2" id="regions-count">0</div>
+                        <p class="text-amber-200">Daerah Asal Kopi</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-5xl font-bold mb-2" id="years-count">0</div>
+                        <p class="text-amber-200">Tahun Pengalaman</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-amber-900 mb-4">Kata Pelanggan Kami</h2>
+                    <p class="text-lg text-amber-800">Testimoni dari para pecinta kopi Indonesia</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                A
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-900">Ahmad Rizki</h4>
+                                <p class="text-amber-700 text-sm">Jakarta</p>
+                            </div>
+                        </div>
+                        <div class="text-yellow-500 mb-2">⭐⭐⭐⭐⭐</div>
+                        <p class="text-amber-800">"Kopi Aceh Gayo nya luar biasa! Aromanya kuat dan rasanya balance. Pengiriman juga cepat, pasti order lagi!"</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                S
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-900">Sari Dewi</h4>
+                                <p class="text-amber-700 text-sm">Bandung</p>
+                            </div>
+                        </div>
+                        <div class="text-yellow-500 mb-2">⭐⭐⭐⭐⭐</div>
+                        <p class="text-amber-800">"Toraja nya premium banget! Bener-bener full body dengan aftertaste yang panjang. Recommended!"</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-lg shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                B
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-900">Budi Santoso</h4>
+                                <p class="text-amber-700 text-sm">Surabaya</p>
+                            </div>
+                        </div>
+                        <div class="text-yellow-500 mb-2">⭐⭐⭐⭐⭐</div>
+                        <p class="text-amber-800">"Pelayanan excellent! Kopi Kintamani Bali nya unik banget, citrus dan floral nya kerasa. Top!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coffee Process Section -->
+        <div class="py-16 bg-amber-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-amber-900 mb-4">Proses Kopi Kami</h2>
+                    <p class="text-lg text-amber-800">Dari petani hingga cangkir Anda</p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4">
+                            🌱
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Petik Pilihan</h3>
+                        <p class="text-amber-700">Cherry kopi dipetik pada tingkat kematangan optimal</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4">
+                            ☀️
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Proses Natural</h3>
+                        <p class="text-amber-700">Dijemur dengan sinar matahari alami selama 2-3 minggu</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4">
+                            🔥
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Roasting Segar</h3>
+                        <p class="text-amber-700">Disangrai fresh sesuai pesanan dengan profil yang tepat</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4">
+                            📦
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Kemasan Premium</h3>
+                        <p class="text-amber-700">Dikemas dalam valve bag untuk menjaga kesegaran</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-hidden pt-20">
+        <div class="bg-gradient-to-r from-orange-900 via-amber-800 to-orange-900 text-white py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-5xl font-bold mb-4">Menu Kopi Kami</h1>
+                <p class="text-xl text-orange-200">Pilihan biji kopi premium dari seluruh Nusantara</p>
+            </div>
+        </div>
+        
+        <div class="py-16 bg-orange-50">
+            <div class="container mx-auto px-6">
+
+
+                <!-- Promo Banner -->
+                <div class="mb-8 bg-gradient-to-r from-red-600 to-orange-600 text-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">🔥 Promo Spesial Hari Ini!</h3>
+                            <p class="text-lg">Beli 2kg dapat diskon 15% + gratis ongkir se-Indonesia!</p>
+                            <p class="text-sm mt-1">*Berlaku untuk semua varian kopi</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold">15%</div>
+                            <div class="text-sm">OFF</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Seller Badge -->
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-amber-900 mb-4">⭐ Kopi Terlaris</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Kopi Aceh Gayo -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden relative">
+                        <div class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold z-10">
+                            BEST SELLER
+                        </div>
+                        <div class="coffee-frame m-4">
+                           <img src="aceh.jpg" alt="Kopi Aceh Gayo" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-2xl font-bold text-amber-900">Aceh Gayo</h3>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-500 mr-1">⭐</span>
+                                    <span class="text-sm text-amber-700">4.9 (127)</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center mb-2">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs mr-2">Organik</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Medium Roast</span>
+                            </div>
+                            <p class="text-amber-700 mb-4">Kopi dengan cita rasa khas dari dataran tinggi Gayo, Aceh. Memiliki aroma yang kuat dan rasa yang balance.</p>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-2xl font-bold text-orange-600">Rp 85.000</span>
+                                    <span class="text-sm text-amber-700">/kg</span>
+                                </div>
+                                <button onclick="addToCart('Aceh Gayo', 85000)" class="btn-primary text-white px-4 py-2 rounded-lg">Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kopi Toraja -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="coffee-frame m-4">
+                            <img src="toraja.jpg" alt="Kopi Toraja" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Toraja</h3>
+                            <p class="text-amber-700 mb-4">Kopi legendaris dari Sulawesi Selatan dengan karakter full body dan aftertaste yang panjang.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-orange-600">Rp 95.000/kg</span>
+                                <button onclick="addToCart('Toraja', 95000)" class="btn-primary text-white px-4 py-2 rounded-lg">Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kopi Kintamani -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="coffee-frame m-4">
+                            <img src="kintamani.jpg" alt="Kopi Kintamani Bali" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Kintamani Bali</h3>
+                            <p class="text-amber-700 mb-4">Kopi dari lereng Gunung Batur dengan karakteristik citrus dan floral yang unik.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-orange-600">Rp 75.000/kg</span>
+                                <button onclick="addToCart('Kintamani Bali', 75000)" class="btn-primary text-white px-4 py-2 rounded-lg">Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kopi Mandailing -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="coffee-frame m-4">
+                            <img src="mandailing.jpg" alt="Kopi Mandailing" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Mandailing</h3>
+                            <p class="text-amber-700 mb-4">Kopi dari Sumatera Utara dengan body yang tebal dan rasa earthy yang khas.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-orange-600">Rp 80.000/kg</span>
+                                <button onclick="addToCart('Mandailing', 80000)" class="btn-primary text-white px-4 py-2 rounded-lg">Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kopi Java -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="coffee-frame m-4">
+                            <img src="java.jpg" alt="Kopi Java Preanger" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Java Preanger</h3>
+                            <p class="text-amber-700 mb-4">Kopi klasik dari Jawa Barat dengan rasa yang smooth dan aroma yang harum.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-orange-600">Rp 70.000/kg</span>
+                                <button onclick="addToCart('Java Preanger', 70000)" class="btn-primary text-white px-4 py-2 rounded-lg">Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kopi Flores -->
+                     <div class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold z-10">
+                            BEST SELLER
+                        </div>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="coffee-frame m-4">
+                            <img src="flores.jpg" alt="Kopi Flores Bajawa" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Flores Bajawa</h3>
+                            <p class="text-amber-700 mb-4">Kopi dari NTT dengan karakteristik wine-like dan kompleksitas rasa yang tinggi.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-orange-600">Rp 90.000/kg</span>
+                                <button onclick="addToCart('Flores Bajawa', 90000)" class="btn-primary text-white px-4 py-2 rounded-lg">Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="section-hidden pt-20">
+        <div class="bg-gradient-to-r from-amber-800 via-orange-900 to-amber-800 text-white py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-5xl font-bold mb-4">Pemesanan</h1>
+                <p class="text-xl text-amber-200">Pesan biji kopi premium pilihan Anda</p>
+            </div>
+        </div>
+        
+        <div class="py-16 bg-amber-50">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <!-- Order Progress -->
+                <div class="mb-8 bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-amber-900 mb-4">Langkah Pemesanan</h3>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-amber-600 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                            <span class="ml-2 text-amber-800">Pilih Kopi</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-amber-200 mx-4"></div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-amber-600 text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                            <span class="ml-2 text-amber-800">Isi Data</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-amber-200 mx-4"></div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-amber-300 text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                            <span class="ml-2 text-amber-600">Konfirmasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="mb-8 bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-amber-900 mb-4">💳 Metode Pembayaran</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="flex items-center p-3 border border-amber-200 rounded-lg">
+                            <span class="text-2xl mr-2">🏦</span>
+                            <span class="text-sm text-amber-800">Transfer Bank</span>
+                        </div>
+                        <div class="flex items-center p-3 border border-amber-200 rounded-lg">
+                            <span class="text-2xl mr-2">💰</span>
+                            <span class="text-sm text-amber-800">COD</span>
+                        </div>
+                        <div class="flex items-center p-3 border border-amber-200 rounded-lg">
+                            <span class="text-2xl mr-2">📱</span>
+                            <span class="text-sm text-amber-800">E-Wallet</span>
+                        </div>
+                        <div class="flex items-center p-3 border border-amber-200 rounded-lg">
+                            <span class="text-2xl mr-2">💳</span>
+                            <span class="text-sm text-amber-800">Kartu Kredit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Keranjang -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-amber-900 mb-4">🛒 Keranjang Belanja</h3>
+                        <div id="cart-items" class="space-y-4 mb-6">
+                            <p class="text-amber-700">Keranjang masih kosong. Silakan pilih kopi dari menu.</p>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between items-center text-xl font-bold text-amber-900">
+                                <span>Total:</span>
+                                <span id="total-price">Rp 0</span>
+                            </div>
+                        </div>
+                        <button onclick="showSection('menu')" class="w-full mt-4 bg-amber-200 text-amber-800 py-2 rounded-lg hover:bg-amber-300 transition-colors">
+                            ← Kembali ke Menu
+                        </button>
+                    </div>
+
+                    <!-- Form Pemesanan -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-amber-900 mb-4">📝 Detail Pemesanan</h3>
+                        <form id="order-form" class="space-y-4">
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Nama Lengkap</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Nomor WhatsApp</label>
+                                <input type="tel" name="whatsapp" required class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Alamat Lengkap</label>
+                                <textarea name="alamat" required rows="3" class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Metode Pembayaran</label>
+                                <select name="pembayaran" required class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <option value="">Pilih Metode Pembayaran</option>
+                                    <option value="transfer">Transfer Bank</option>
+                                    <option value="cod">COD (Bayar di Tempat)</option>
+                                    <option value="ewallet">E-Wallet</option>
+                                    <option value="kartu">Kartu Kredit</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Catatan Tambahan</label>
+                                <textarea name="catatan" rows="2" class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg text-lg font-semibold">
+                                🚀 Kirim Pesanan
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-amber-900 mb-4">📋 Ringkasan Pesanan</h3>
+                        
+                        <!-- Shipping Info -->
+                        <div class="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                            <h4 class="font-bold text-green-800 mb-2">🚚 Informasi Pengiriman</h4>
+                            <p class="text-sm text-green-700 mb-1">• Gratis ongkir untuk pembelian > 2kg</p>
+                            <p class="text-sm text-green-700 mb-1">• Estimasi pengiriman: 1-3 hari kerja</p>
+                            <p class="text-sm text-green-700">• Kopi disangrai fresh sesuai pesanan</p>
+                        </div>
+
+                        <!-- Guarantee -->
+                        <div class="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <h4 class="font-bold text-blue-800 mb-2">✅ Jaminan Kualitas</h4>
+                            <p class="text-sm text-blue-700 mb-1">• 100% biji kopi premium</p>
+                            <p class="text-sm text-blue-700 mb-1">• Garansi uang kembali jika tidak puas</p>
+                            <p class="text-sm text-blue-700">• Kemasan kedap udara untuk kesegaran</p>
+                        </div>
+
+                        <!-- Customer Service -->
+                        <div class="p-4 bg-amber-50 rounded-lg border border-amber-200">
+                            <h4 class="font-bold text-amber-800 mb-2">📞 Butuh Bantuan?</h4>
+                            <p class="text-sm text-amber-700 mb-2">Hubungi customer service kami:</p>
+                            <div class="space-y-1">
+                                <p class="text-sm text-amber-700">📱 WhatsApp: +62 821-9030-9578</p>
+                                <p class="text-sm text-amber-700">⏰ Senin-Sabtu: 08:00-17:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-hidden pt-20">
+        <div class="bg-gradient-to-r from-orange-800 via-amber-900 to-orange-800 text-white py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-5xl font-bold mb-4">Hubungi Kami</h1>
+                <p class="text-xl text-orange-200">Kami siap membantu Anda</p>
+            </div>
+        </div>
+        
+        <div class="py-16 bg-orange-50">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <!-- FAQ Section -->
+                <div class="mb-8 bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-amber-900 mb-6">❓ Pertanyaan Sering Diajukan</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="p-4 bg-amber-50 rounded-lg">
+                            <h4 class="font-bold text-amber-800 mb-2">Berapa lama kopi bisa disimpan?</h4>
+                            <p class="text-amber-700 text-sm">Kopi biji dapat disimpan hingga 6 bulan dalam kemasan tertutup, sedangkan kopi bubuk maksimal 1 bulan untuk rasa optimal.</p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-lg">
+                            <h4 class="font-bold text-amber-800 mb-2">Apakah ada minimum order?</h4>
+                            <p class="text-amber-700 text-sm">Minimum order adalah 500 gram. Untuk pembelian di atas 2kg, Anda mendapat gratis ongkir ke seluruh Indonesia.</p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-lg">
+                            <h4 class="font-bold text-amber-800 mb-2">Bagaimana cara menyimpan kopi yang benar?</h4>
+                            <p class="text-amber-700 text-sm">Simpan di tempat sejuk, kering, dan terhindar dari sinar matahari langsung. Gunakan wadah kedap udara.</p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-lg">
+                            <h4 class="font-bold text-amber-800 mb-2">Apakah bisa custom roasting level?</h4>
+                            <p class="text-amber-700 text-sm">Ya, kami menyediakan custom roasting dari light roast hingga dark roast sesuai preferensi Anda.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Informasi Kontak -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-amber-900 mb-6">📞 Informasi Kontak</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">📍</div>
+                                <div>
+                                    <h4 class="font-bold text-amber-800">Alamat</h4>
+                                    <p class="text-amber-700">Jl. Rajawali No. 5, Makassar</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">📞</div>
+                                <div>
+                                    <h4 class="font-bold text-amber-800">Telepon</h4>
+                                    <p class="text-amber-700">+62 821-9030-9578</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">✉️</div>
+                                <div>
+                                    <h4 class="font-bold text-amber-800">Email</h4>
+                                    <p class="text-amber-700">info@glenbrewing.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">⏰</div>
+                                <div>
+                                    <h4 class="font-bold text-amber-800">Jam Operasional</h4>
+                                    <p class="text-amber-700">Senin - Sabtu: 08:00 - 17:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Contact Buttons -->
+                        <div class="mt-6 space-y-3">
+                            <a href="https://wa.me/6282190309578" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors">
+                                <span class="mr-2">📱</span> Chat WhatsApp
+                            </a>
+                            <a href="tel:+6282190309578" class="flex items-center justify-center w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                <span class="mr-2">📞</span> Telepon Langsung
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Form Kontak -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-amber-900 mb-6">✉️ Kirim Pesan</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Nama</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Email</label>
+                                <input type="email" name="email" required class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Subjek</label>
+                                <select name="subjek" required class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <option value="">Pilih Subjek</option>
+                                    <option value="pertanyaan-produk">Pertanyaan Produk</option>
+                                    <option value="keluhan">Keluhan</option>
+                                    <option value="saran">Saran</option>
+                                    <option value="kerjasama">Kerjasama</option>
+                                    <option value="lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-amber-800 font-medium mb-2">Pesan</label>
+                                <textarea name="pesan" required rows="4" class="w-full px-4 py-2 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg text-lg font-semibold">
+                                🚀 Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Social Media & Reviews -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-amber-900 mb-6">🌟 Ikuti Kami</h3>
+                        
+                        <!-- Social Media Links -->
+                        <div class="space-y-3 mb-6">
+                            <a href="https://instagram.com/glenbrewing" target="_blank" rel="noopener noreferrer" class="flex items-center p-3 bg-pink-50 rounded-lg hover:bg-pink-100 transition-colors">
+                                <span class="text-2xl mr-3">📷</span>
+                                <div>
+                                    <h4 class="font-bold text-pink-800">Instagram</h4>
+                                    <p class="text-pink-700 text-sm">@glenbrewing - 15.2k followers</p>
+                                </div>
+                            </a>
+                            <a href="https://facebook.com/glenbrewing" target="_blank" rel="noopener noreferrer" class="flex items-center p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                                <span class="text-2xl mr-3">📘</span>
+                                <div>
+                                    <h4 class="font-bold text-blue-800">Facebook</h4>
+                                    <p class="text-blue-700 text-sm">GlenBrewing Official</p>
+                                </div>
+                            </a>
+                            <a href="https://tiktok.com/@glenbrewing" target="_blank" rel="noopener noreferrer" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <span class="text-2xl mr-3">🎵</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">TikTok</h4>
+                                    <p class="text-gray-700 text-sm">Tips brewing & review kopi</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Customer Reviews -->
+                        <div class="border-t pt-6">
+                            <h4 class="font-bold text-amber-900 mb-4">⭐ Review Terbaru</h4>
+                            <div class="space-y-3">
+                                <div class="p-3 bg-amber-50 rounded-lg">
+                                    <div class="flex items-center mb-1">
+                                        <span class="text-yellow-500 text-sm">⭐⭐⭐⭐⭐</span>
+                                        <span class="text-xs text-amber-700 ml-2">2 hari lalu</span>
+                                    </div>
+                                    <p class="text-amber-800 text-sm">"Kopi Toraja nya mantap banget!"</p>
+                                    <p class="text-amber-600 text-xs">- Andi S.</p>
+                                </div>
+                                <div class="p-3 bg-amber-50 rounded-lg">
+                                    <div class="flex items-center mb-1">
+                                        <span class="text-yellow-500 text-sm">⭐⭐⭐⭐⭐</span>
+                                        <span class="text-xs text-amber-700 ml-2">1 minggu lalu</span>
+                                    </div>
+                                    <p class="text-amber-800 text-sm">"Pengiriman cepat, kopi fresh!"</p>
+                                    <p class="text-amber-600 text-xs">- Maya R.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-amber-900 to-orange-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">☕ GlenBrewing</h3>
+                    <p class="text-amber-200 mb-4">Menghadirkan biji kopi premium terbaik dari seluruh Indonesia langsung ke rumah Anda.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/6282190309578" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 p-3 rounded-full transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </a>
+                        <a href="https://instagram.com/kopinusantara" target="_blank" rel="noopener noreferrer" class="bg-pink-600 hover:bg-pink-700 p-3 rounded-full transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Navigasi</h4>
+                    <ul class="space-y-2 text-amber-200">
+                        <li><a href="#" onclick="showSection('home')" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#" onclick="showSection('menu')" class="hover:text-white transition-colors">Menu</a></li>
+                        <li><a href="#" onclick="showSection('order')" class="hover:text-white transition-colors">Pemesanan</a></li>
+                        <li><a href="#" onclick="showSection('contact')" class="hover:text-white transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Produk</h4>
+                    <ul class="space-y-2 text-amber-200">
+                        <li>Aceh Gayo</li>
+                        <li>Toraja</li>
+                        <li>Kintamani Bali</li>
+                        <li>Mandailing</li>
+                        <li>Java Preanger</li>
+                        <li>Flores Bajawa</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Informasi</h4>
+                    <ul class="space-y-2 text-amber-200">
+                        <li>📍 Makassar</li>
+                        <li>📞 +62 821-9030-9578</li>
+                        <li>✉️ glenbrewing@gmail.com</li>
+                        <li>⏰ Sen-Sab: 08:00-17:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-amber-700 mt-8 pt-8 text-center text-amber-200">
+                <p>&copy; 2024 GlenBrewing. Semua hak dilindungi. | Dibuat dengan ❤️ untuk pecinta kopi Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        let total = 0;
+
+        // Background animations
+        function createBackgroundAnimations() {
+            const container = document.getElementById('background-animations');
+            
+            // Create floating coffee beans
+            for (let i = 0; i < 15; i++) {
+                const bean = document.createElement('div');
+                bean.className = 'coffee-bean';
+                bean.style.left = Math.random() * 100 + '%';
+                bean.style.top = Math.random() * 100 + '%';
+                bean.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(bean);
+            }
+            
+            // Create falling coffee SVGs
+            setInterval(() => {
+                const coffee = document.createElement('div');
+                coffee.className = 'falling-coffee';
+                coffee.innerHTML = '☕';
+                coffee.style.left = Math.random() * 100 + '%';
+                coffee.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                coffee.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(coffee);
+                
+                setTimeout(() => {
+                    coffee.remove();
+                }, 5000);
+            }, 800);
+        }
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = ['home', 'menu', 'order', 'contact'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                element.classList.remove('section-active');
+                element.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            targetSection.classList.remove('section-hidden');
+            targetSection.classList.add('section-active');
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Cart functions
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartDisplay();
+            showSection('order');
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartDisplay();
+        }
+
+        function updateQuantity(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(name);
+                } else {
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const totalPrice = document.getElementById('total-price');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-amber-700">Keranjang masih kosong. Silakan pilih kopi dari menu.</p>';
+                totalPrice.textContent = 'Rp 0';
+                return;
+            }
+            
+            let html = '';
+            total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <div class="flex justify-between items-center p-3 bg-amber-50 rounded-lg">
+                        <div>
+                            <h4 class="font-bold text-amber-900">${item.name}</h4>
+                            <p class="text-amber-700">Rp ${item.price.toLocaleString()}/kg</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateQuantity('${item.name}', -1)" class="bg-amber-600 text-white w-8 h-8 rounded-full hover:bg-amber-700">-</button>
+                            <span class="font-bold text-amber-900">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.name}', 1)" class="bg-amber-600 text-white w-8 h-8 rounded-full hover:bg-amber-700">+</button>
+                            <button onclick="removeFromCart('${item.name}')" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 ml-2">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+            totalPrice.textContent = `Rp ${total.toLocaleString()}`;
+        }
+
+        // Form submissions
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Keranjang masih kosong! Silakan pilih kopi terlebih dahulu.');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const orderData = {
+                nama: formData.get('nama'),
+                whatsapp: formData.get('whatsapp'),
+                alamat: formData.get('alamat'),
+                catatan: formData.get('catatan'),
+                items: cart,
+                total: total,
+                timestamp: new Date().toISOString()
+            };
+            
+           
+            fetch('https://script.google.com/macros/s/AKfycbxBJf_uQlbeQposQhRHWRhyKwKRy4905yeu2AFO9eDb1k5FgSm4NJCYtdxsdwQLxFpX/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(orderData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Pesanan berhasil dikirim! Kami akan menghubungi Anda segera.');
+                this.reset();
+                cart = [];
+                updateCartDisplay();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan. Silakan coba lagi.');
+            });
+            
+            // Untuk demo, tampilkan alert
+            alert('Pesanan berhasil dikirim! Kami akan menghubungi Anda segera.');
+            this.reset();
+            cart = [];
+            updateCartDisplay();
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const contactData = {
+                nama: formData.get('nama'),
+                email: formData.get('email'),
+                subjek: formData.get('subjek'),
+                pesan: formData.get('pesan'),
+                timestamp: new Date().toISOString()
+            };
+            
+            fetch('https://script.google.com/macros/s/AKfycbxBJf_uQlbeQposQhRHWRhyKwKRy4905yeu2AFO9eDb1k5FgSm4NJCYtdxsdwQLxFpX/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(contactData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Pesan berhasil dikirim! Kami akan membalas segera.');
+                this.reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan. Silakan coba lagi.');
+            });
+            
+            // Untuk demo, tampilkan alert
+            alert('Pesan berhasil dikirim! Kami akan membalas segera.');
+            this.reset();
+        });
+
+        // Counter animation for statistics
+        function animateCounter(elementId, targetValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const increment = targetValue / (duration / 16);
+            let currentValue = startValue;
+            
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    element.textContent = targetValue.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(currentValue).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Initialize counters when home section is visible
+        function initializeCounters() {
+            animateCounter('customers-count', 5420);
+            animateCounter('orders-count', 12850);
+            animateCounter('regions-count', 25);
+            animateCounter('years-count', 8);
+        }
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createBackgroundAnimations();
+            // Start counters after a short delay
+            setTimeout(initializeCounters, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a426a177a3df9f',t:'MTc1OTc0MzE0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
